@@ -1,0 +1,22 @@
+[project]
+name = "arag"
+version = "0.1.0"
+description = "Agentic Retrieval Augmented Generation for Personalized Recommendation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+    "faiss-cpu>=1.7.4",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "numpy>=1.24.0",
+    "python-dotenv>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []
+

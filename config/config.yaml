@@ -1,0 +1,25 @@
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 1000
+  api_key_env: "OPENAI_API_KEY"
+
+embeddings:
+  model: "text-embedding-3-small"
+  dimension: 1536
+
+retrieval:
+  top_k: 200
+  final_k: 10
+
+agents:
+  nli_parallel_workers: 10
+  cache_user_understanding: true
+  nli_score_threshold: 0.5
+
+logging:
+  level: "INFO"
+  save_agent_reasoning: true
+  log_dir: "logs"
+  console_output: true
+
