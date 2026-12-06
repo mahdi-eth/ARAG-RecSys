@@ -1,6 +1,6 @@
 # ARAG: Agentic Retrieval Augmented Generation for Personalized Recommendation
 
-Implementation of the ARAG framework from the paper: [Agentic Retrieval Augmented Generation for Personalized Recommendation](https://arxiv.org/pdf/2506.21931)
+Independent implementation of [ARAG by Yousefi Maragheh et al. (2025)](https://arxiv.org/abs/2506.21931). The included CLI exercises a synthetic catalog and test users. The original paper reports benchmark results on its own datasets.
 
 ## Overview
 
@@ -37,24 +37,20 @@ User History → RAG Retrieval → User Understanding Agent → NLI Agent → Co
 
 1. Clone the repository:
 ```bash
-git clone <repo-url>
-cd ARAG
+git clone https://github.com/mahdi-eth/ARAG-RecSys.git
+cd ARAG-RecSys
 ```
 
 2. Install dependencies with UV:
 ```bash
-uv sync
+uv sync --no-install-project
 ```
 
-3. Set up environment variables:
-```bash
-cp .env.example .env
-# Edit .env and add your OPENAI_API_KEY
-```
+3. Create a local `.env` file containing `OPENAI_API_KEY=<your key>` or export the variable in your shell.
 
 4. Seed the vector store:
 ```bash
-python main.py seed
+uv run --no-install-project python main.py seed
 ```
 
 This generates 800 synthetic e-commerce items and creates embeddings. The process takes a few minutes.
@@ -65,12 +61,12 @@ This generates 800 synthetic e-commerce items and creates embeddings. The proces
 
 Test all predefined users:
 ```bash
-python main.py test --all
+uv run --no-install-project python main.py test --all
 ```
 
 Test a specific user:
 ```bash
-python main.py test --user tech_enthusiast_001
+uv run --no-install-project python main.py test --user tech_enthusiast_001
 ```
 
 Available test users:
@@ -83,7 +79,7 @@ Available test users:
 
 Create custom user interactions:
 ```bash
-python main.py interactive
+uv run --no-install-project python main.py interactive
 ```
 
 Enter item IDs and interaction types (purchase/view/cart) to test with custom data.
@@ -99,15 +95,15 @@ Edit `config/config.yaml` to customize:
 
 ## Logging
 
-ARAG logs all agent reasoning to JSON files in `logs/`. Each log entry includes:
+ARAG logs all agent outputs to JSON files in `logs/`. Each log entry includes:
 
 - Agent name and timestamp
 - Input/output data
-- Reasoning text (agent thoughts)
+- Explanation text returned by the agents
 - Token usage and latency
 - Performance metrics
 
-Logs are also printed to console with agent reasoning prominently displayed.
+Logs are also printed to console with agent outputs prominently displayed.
 
 ## Project Structure
 
@@ -198,20 +194,6 @@ Use `src/utils/metrics.py` for evaluation:
 - Multi-modal support (images, reviews)
 - User feedback loop for learning
 
-## License
+## Attribution
 
-MIT License
-
-## Citation
-
-If you use this implementation, please cite the original paper:
-
-```bibtex
-@article{yousefi2024arag,
-  title={ARAG: Agentic Retrieval Augmented Generation for Personalized Recommendation},
-  author={Yousefi Maragheh, Reza and Zhao, Kai and Xu, Jianpeng and others},
-  journal={arXiv preprint arXiv:2506.21931},
-  year={2024}
-}
-```
-
+Reza Yousefi Maragheh et al. (2025). [ARAG: Agentic Retrieval Augmented Generation for Personalized Recommendation](https://arxiv.org/abs/2506.21931).
