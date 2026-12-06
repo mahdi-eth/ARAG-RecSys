@@ -50,7 +50,7 @@ uv sync --no-install-project
 
 4. Seed the vector store:
 ```bash
-uv run --no-install-project python main.py seed
+uv run --no-sync python main.py seed
 ```
 
 This generates 800 synthetic e-commerce items and creates embeddings. The process takes a few minutes.
@@ -61,12 +61,12 @@ This generates 800 synthetic e-commerce items and creates embeddings. The proces
 
 Test all predefined users:
 ```bash
-uv run --no-install-project python main.py test --all
+uv run --no-sync python main.py test --all
 ```
 
 Test a specific user:
 ```bash
-uv run --no-install-project python main.py test --user tech_enthusiast_001
+uv run --no-sync python main.py test --user tech_enthusiast_001
 ```
 
 Available test users:
@@ -79,7 +79,7 @@ Available test users:
 
 Create custom user interactions:
 ```bash
-uv run --no-install-project python main.py interactive
+uv run --no-sync python main.py interactive
 ```
 
 Enter item IDs and interaction types (purchase/view/cart) to test with custom data.
